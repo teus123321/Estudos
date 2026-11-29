@@ -1,0 +1,24 @@
+{
+  "name": "estudos",
+  "version": "1.0.0",
+  "description": "Meu espaço para guardar as atividades de Sistemas de Informação no IFMT e o que estudo por conta própria. Aqui ficam tanto os primeiros exercícios quanto os projetos que vou retomando ao longo do curso.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/teus123321/Estudos.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/teus123321/Estudos/issues"
+  },
+  "homepage": "https://github.com/teus123321/Estudos#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
