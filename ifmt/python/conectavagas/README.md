@@ -27,6 +27,6 @@ Uma pessoa cria sua conta, entra no programa e publica uma vaga com empresa, cid
 
 Comece pelo [tutorial](docs/tutorial.md). Depois acompanhe o [código explicado](docs/explicacao.md) e abra o [diagrama ER](docs/diagrama_er.svg).
 
-O formulário sugere Porto Velho e permite digitar outra cidade. O enunciado do professor cita Pontes e Lacerda. Para apresentar nessa região, preencha Pontes e Lacerda ao publicar os anúncios.
+O formulário sugere Pontes e Lacerda como cidade padrão, mas permite digitar outra cidade. O sistema busca facilitar a divulgação de vagas de emprego na região.
 
 Esta versão utiliza o banco `conectavagas_aula`. Execute o arquivo SQL e cadastre as contas de demonstração nele.

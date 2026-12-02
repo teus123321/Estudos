@@ -157,7 +157,7 @@ class Janela(wx.Frame):
         self.nova_tela('Publicar vaga')
         self.titulo = self.campo('Título da vaga')
         self.empresa = self.campo('Empresa')
-        self.cidade = self.campo('Cidade', 'Porto Velho')
+        self.cidade = self.campo('Cidade', 'Pontes e Lacerda')
         self.descricao = self.campo('Descrição e requisitos', estilo=wx.TE_MULTILINE)
         self.contato = self.campo('Contato para candidatura, como e-mail ou telefone')
         self.botao('Salvar vaga', self.salvar_vaga)
