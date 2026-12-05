@@ -26,4 +26,19 @@ void mergeSortList(Lista *lista) {
     free(temp);
 }
 
+void mergeList(Lista *lista) {
+    No *primeiro = lista->primeiro;
+    No *ultimo = lista->ultimo;
+    while (
+        ultimo->anterior != primeiro &&
+        ultimo->anterior != primeiro->proximo)
+    {
+        ultimo = ultimo->proximo;
+        primeiro = primeiro->proximo;
+    }
+    if (ultimo->proximo == primeiro->proximo) {
+        ultimo = ultimo->proximo;
+    }
+    
+}
 #endif //UNTITLED_MERGELIST_H
