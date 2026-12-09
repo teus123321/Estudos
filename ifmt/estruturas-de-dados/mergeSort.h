@@ -60,4 +60,33 @@ void mergeSort(int *v, int inicio, int fim) {
     }
 }
 
+void mergeList(Lista *lista) {
+    No *primeiro = lista->primeiro;
+    No *ultimo = lista->ultimo;
+    if (primeiro->proximo == NULL) {
+        return;
+    }
+    while (
+        ultimo->anterior != primeiro &&
+        ultimo->anterior != primeiro->proximo)
+    {
+        ultimo = ultimo->anterior;
+        primeiro = primeiro->proximo;
+    }
+    if (ultimo->anterior == primeiro->proximo) {
+        ultimo = ultimo->anterior;
+    }
+    primeiro->proximo = NULL;
+    Lista esq;
+    esq.primeiro = lista->primeiro;
+    esq.ultimo = ultimo->anterior;
+    Lista dir;
+    dir.primeiro = ultimo;
+    dir.ultimo = lista->ultimo;
+    ultimo->anterior = NULL;
+    mergeList(&esq);
+    mergeList(&dir);
+    merger(lista, &esq, &dir);
+}
+
 #endif //UNTITLED_MERGESORT_H
