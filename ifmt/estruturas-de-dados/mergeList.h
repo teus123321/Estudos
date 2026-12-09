@@ -1,12 +1,11 @@
 //
-// Created by mateu on 04/12/2026.
+// Created by Usuário on 05/12/2026.
 //
 
-#ifndef UNTITLED_MERGELIST_H
-#define UNTITLED_MERGELIST_H
+#ifndef UNTITLED1_MERGELIST_H
+#define UNTITLED1_MERGELIST_H
 #include "listaDupla.h"
 #include  "mergeSort.h"
-
 void mergeSortList(Lista *lista) {
     No *aux = lista->primeiro;
     int i = 0;
@@ -26,8 +25,38 @@ void mergeSortList(Lista *lista) {
     free(temp);
 }
 
-void mergeList(Lista *lista) {
+void merger(Lista *lista, Lista *esq, Lista *dir) {
+    No *esquerda = esq->primeiro;
+    No *direita = dir->primeiro;
+    lista->primeiro = NULL;
+    lista->ultimo = NULL;
+    int sinalizador = 0;
+    while (!sinalizador) {
+        if (esquerda->numero < direita->numero)
+        {
+            if (lista->ultimo == NULL) {
+                lista->primeiro = esquerda;
+            }else {
+                lista->ultimo->proximo = esquerda;
+            };
+            esquerda->anterior = lista->ultimo;
+            lista->ultimo = esquerda;
+            esquerda = esquerda->proximo;
+            lista->ultimo->proximo = NULL;
+        }else
+        {
+            if (lista->ultimo == NULL) {
+                lista->primeiro = direita;
+            }
+            lista->ultimo = direita;
+            lista->ultimo->proximo = direita->proximo;
+            direita->anterior = direita;
+            direita = direita->proximo;
+        }
+    }
+}
 
+void mergeList(Lista *lista) {
     No *primeiro = lista->primeiro;
     No *ultimo = lista->ultimo;
     if (primeiro->proximo == NULL) {
@@ -53,5 +82,7 @@ void mergeList(Lista *lista) {
     ultimo->anterior = NULL;
     mergeList(&esq);
     mergeList(&dir);
+    merger(lista, &esq, &dir);
 }
-#endif //UNTITLED_MERGELIST_H
+
+#endif //UNTITLED1_MERGELIST_H
