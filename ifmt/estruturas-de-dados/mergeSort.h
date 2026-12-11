@@ -22,7 +22,7 @@ void merge(int *v, int inicio, int meio, int fim) {
     int *temp, k, j,  i = 0, flag1 = 0, flag2 = 0;
     int tamanho = fim - inicio +1;
 
-    temp = malloc(tamanho*sizeof(int));
+    temp = (int*) malloc(tamanho*sizeof(int));
     if (temp == NULL) {
         return;
     }
