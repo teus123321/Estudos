@@ -1,0 +1,37 @@
+//
+// Created by mateu on 10/12/2026.
+//
+
+#ifndef UNTITLED_ARVOREBINARIA_H
+#define UNTITLED_ARVOREBINARIA_H
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct No {
+    int valor;
+    struct No *esquerda;
+    struct No *direita;
+} No;
+
+No *novoNo (int valor) {
+    No *dado = (No *) malloc(sizeof(No));
+    dado->valor = valor;
+    dado->direita = NULL;
+    dado->esquerda = NULL;
+    return dado;
+}
+
+int altura(No *raiz) {
+    if (raiz == NULL) {
+        return -1;
+    }
+    int h_esquerda = altura(raiz->esquerda);
+    int h_direita = altura(raiz->direita);
+    if (h_esquerda > h_direita) {
+        return h_esquerda + 1;
+    }
+    return h_direita + 1;
+}
+
+
+#endif //UNTITLED_ARVOREBINARIA_H
