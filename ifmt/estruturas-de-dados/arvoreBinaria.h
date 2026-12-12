@@ -33,5 +33,29 @@ int altura(No *raiz) {
     return h_direita + 1;
 }
 
+No *buscar (No *raiz, int valor) {
+    if (raiz == NULL) {
+        return NULL;
+    }
+    if (valor == raiz->valor) {
+        return raiz;
+    }
+    if (valor < raiz->valor) {
+        return buscar(raiz->esquerda, valor);
+    }
+    return buscar(raiz->direita, valor);
+}
 
+No *inserir(No *raiz, int valor) {
+    if (raiz == NULL) {
+        return novoNo(valor);
+    }
+    if (valor < raiz->valor) {
+        raiz->esquerda = inserir(raiz->esquerda, valor);
+    }else if (valor > raiz->valor) {
+        raiz->direita = inserir(raiz->direita, valor);
+    }
+    //valor == raiz->valor; ignorar
+    return raiz;
+}
 #endif //UNTITLED_ARVOREBINARIA_H
