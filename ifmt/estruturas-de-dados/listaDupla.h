@@ -35,7 +35,7 @@ void inserirNaLista(Lista *lista, int numero) {
     lista->ultimo = novaLista;
 }
 
-void imprimirFila(Lista *lista) {
+void imprimirLista(Lista *lista) {
     No *atual = lista->primeiro;
     printf("[");
     while (atual != NULL) {
@@ -43,6 +43,20 @@ void imprimirFila(Lista *lista) {
         atual = atual->proximo;
     }
     printf("]\n");
+}
+
+Lista *pilhaLista(Lista *lista){
+    No *aux = lista->ultimo;
+    int flag = 0;
+    while(!flag){
+        No *deletar = aux;
+        aux = aux->anterior;
+        aux->proximo = NULL;
+        lista->ultimo = aux;
+        free(deletar);
+        flag = 1;
+    }
+    return lista;
 }
 
 #endif //UNTITLED_LISTADUPLA_H
