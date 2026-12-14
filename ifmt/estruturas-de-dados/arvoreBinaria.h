@@ -55,7 +55,48 @@ No *inserir(No *raiz, int valor) {
     }else if (valor > raiz->valor) {
         raiz->direita = inserir(raiz->direita, valor);
     }
-    //valor == raiz->valor; ignorar
+    //valor == raiz->valor: ignorar
+    return raiz;
+}
+
+No *menorNo (No *raiz){
+    while(raiz->esquerda != NULL){
+        raiz = raiz->esquerda;
+    }
+    return raiz;
+}
+
+No *maiorNo (No *raiz){
+    while(raiz->direita != NULL){
+        raiz = raiz->direita;
+    }
+    return raiz;
+}
+
+No *remover(No *raiz, int valor){
+    if(raiz == NULL){
+        return NULL;
+    }
+    if(valor < raiz->valor){
+        raiz->esquerda = remover(raiz->esquerda, valor);
+    }else if(valor > raiz->valor){
+        raiz->direita = remover(raiz->direita, valor);
+    } else {
+        // encontrou o valor
+        if(raiz->esquerda == NULL){
+                No *t = raiz->direita;
+                free(raiz);
+                return t
+        }
+        if (raiz->direita == NULL){
+                No *t = raiz->esquerda;
+                free(raiz);
+                return t
+        }
+        No *suc = menorNo(raiz->direita;
+        raiz->valor = suc->valor;
+        raiz->direita-> remover(raiz->direita, suc->valor);
+    }
     return raiz;
 }
 #endif //UNTITLED_ARVOREBINARIA_H
