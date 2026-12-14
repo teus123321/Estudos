@@ -86,16 +86,16 @@ No *remover(No *raiz, int valor){
         if(raiz->esquerda == NULL){
                 No *t = raiz->direita;
                 free(raiz);
-                return t
+                return t;
         }
         if (raiz->direita == NULL){
                 No *t = raiz->esquerda;
                 free(raiz);
-                return t
+                return t;
         }
         No *suc = menorNo(raiz->direita;
         raiz->valor = suc->valor;
-        raiz->direita-> remover(raiz->direita, suc->valor);
+        raiz->direita = remover(raiz->direita, suc->valor);
     }
     return raiz;
 }
