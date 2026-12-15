@@ -1,7 +1,7 @@
 //
 // Created by mateu on 10/12/2026.
 //
-
+// link for learn : https://www.sokolonski.com.br/estruturas/EstruturasDeDados09ArvoresBinarias.pdf
 #ifndef UNTITLED_ARVOREBINARIA_H
 #define UNTITLED_ARVOREBINARIA_H
 #include <stdio.h>
@@ -100,5 +100,31 @@ No *remover(No *raiz, int valor){
     return raiz;
 }
 
+void preOrdem(No *raiz){
+    if (raiz == NULL){
+        return;
+    }
+    printf("d", raiz->valor);
+    preOrdem(raiz->esquerda);
+    preOrdem(raiz->direita);
+}
+
+void emOrdem(No *raiz){
+    if(raiz == NULL){
+        return;
+    }
+    emOrdem(raiz->esquerda);
+    printf("d", raiz->valor);
+    emOrdem(raiz->direita);
+}
+
+void posOrdem(No *raiz){
+    if(raiz == NULL){
+        return;
+    }
+    posOrdem(raiz->esquerda);
+    posOrdem(raiz->direita);
+    printf("d", raiz->valor);
+}
 //enviar git
 #endif //UNTITLED_ARVOREBINARIA_H

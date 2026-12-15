@@ -7,6 +7,7 @@
 #include "arranjo.h"
 #include "listaDupla.h"
 #include <time.h>
+#include "listaTwo.h"
 
 int main(void) {
 
@@ -19,7 +20,7 @@ int main(void) {
             printf("%d", vetor[indice]);
             indice++;
             goto inicio;
-        }*/
+        }
     Lista lista;
     iniciarLista(&lista);
     inserirNaLista(&lista, 1);
@@ -31,5 +32,10 @@ int main(void) {
     imprimirLista(&lista);
     pilhaLista(&lista);
     imprimirLista(&lista);
+    */
+    Nolista *lista = iniciarListaNo(1);
+    lista = inserirNo(lista, 2);
+    imprimirNoLista(lista);
+    imprimirNoListaContrario(lista);
     return 0;
 }
