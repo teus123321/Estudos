@@ -49,4 +49,18 @@ void imprimirNoListaContrario(Nolista *no){
     printf("]");
 }
 
+
+// Ainda falta testar !!
+void filaNalista(Nolista *no){
+	Nolista *aux = no;
+	int flag = 0;
+	while(!flag){
+		Nolista *deletar = aux;
+		aux = aux->proximo;
+		free(deletar);
+		flag = 1;
+	}
+}
+
+
 #endif
