@@ -1,0 +1,6 @@
+# Arquivos gerados pela compilação
+*.exe
+*.o
+/main
+/ordenacao/merge-sort/merge_sort
+/build/

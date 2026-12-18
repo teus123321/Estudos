@@ -1,13 +1,13 @@
 #include <stdio.h>
-#include "fila.h"
-#include "pilha.h"
-//#include "lista.h"
-#include "esparsa.h"
-#include "esparsaTwo.h"
-#include "arranjo.h"
-#include "listaDupla.h"
+#include "filas/fila.h"
+#include "pilhas/pilha.h"
+//#include "listas/lista.h"
+#include "matrizes-esparsas/esparsa.h"
+#include "matrizes-esparsas/esparsaTwo.h"
+#include "vetores/arranjo.h"
+#include "listas/listaDupla.h"
 #include <time.h>
-#include "listaTwo.h"
+#include "listas/listaTwo.h"
 
 int main(void) {
 
