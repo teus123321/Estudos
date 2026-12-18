@@ -51,7 +51,7 @@ void imprimirNoListaContrario(Nolista *no){
 
 
 // Ainda falta testar !!
-void filaNalista(Nolista *no){
+Nolista *filaNaLista(Nolista *no){
 	Nolista *aux = no;
 	int flag = 0;
 	while(!flag){
@@ -60,7 +60,22 @@ void filaNalista(Nolista *no){
 		free(deletar);
 		flag = 1;
 	}
+	return no;
 }
 
-
+// Ainda falta testar !!
+Nolista *pilhaNaLista(Nolista *no){
+	Nolista *aux = no;
+	int flag = 0;
+	while(aux != NULL){
+		aux = aux->proximo;
+	}
+	while(!flag){
+		Nolista *deletar = no
+		aux = aux->anterior;
+		free(deletar);
+		flag = 1;
+	}
+	return no;
+}
 #endif
