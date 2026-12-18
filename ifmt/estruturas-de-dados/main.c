@@ -37,5 +37,11 @@ int main(void) {
     lista = inserirNo(lista, 2);
     imprimirNoLista(lista);
     imprimirNoListaContrario(lista);
+    lista = inserirNo(lista, 3);
+    lista = inserirNo(lista, 4);
+    imprimirNoLista(lista);
+    lista = filaNaLista(lista);
+    lista = pilhaNaLista(lista);
+    imprimirNoLista(lista);
     return 0;
 }
