@@ -46,33 +46,36 @@ void imprimirNoListaContrario(Nolista *no){
         printf("%d,", aux->valor);
         aux = aux->anterior;
     }
-    printf("]");
+    printf("]\n");
 }
 
 
-// Ainda falta testar !!
+
 Nolista *filaNaLista(Nolista *no){
 	Nolista *aux = no;
 	int flag = 0;
 	while(!flag){
 		Nolista *deletar = aux;
 		aux = aux->proximo;
+		no = aux;
+		no->anterior = NULL;
 		free(deletar);
 		flag = 1;
 	}
 	return no;
 }
 
-// Ainda falta testar !!
+
 Nolista *pilhaNaLista(Nolista *no){
 	Nolista *aux = no;
 	int flag = 0;
-	while(aux != NULL){
+	while(aux->proximo != NULL){
 		aux = aux->proximo;
 	}
 	while(!flag){
-		Nolista *deletar = no
+		Nolista *deletar = aux;
 		aux = aux->anterior;
+		aux->proximo = NULL;
 		free(deletar);
 		flag = 1;
 	}
