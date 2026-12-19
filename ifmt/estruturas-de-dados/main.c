@@ -40,8 +40,10 @@ int main(void) {
     lista = inserirNo(lista, 3);
     lista = inserirNo(lista, 4);
     imprimirNoLista(lista);
-    lista = filaNaLista(lista);
-    lista = pilhaNaLista(lista);
+    //lista = filaNaLista(lista);
+    //lista = pilhaNaLista(lista);
+    //imprimirNoLista(lista);
+    inverterListaTwo(lista);
     imprimirNoLista(lista);
     return 0;
 }
