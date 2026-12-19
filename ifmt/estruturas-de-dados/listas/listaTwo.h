@@ -81,4 +81,35 @@ Nolista *pilhaNaLista(Nolista *no){
 	}
 	return no;
 }
+
+Nolista *inverterListaTwo(Nolista *no){
+	Nolista *aux = no;
+	Nolista *inicio = aux;
+	int guardarNumero;
+	while(aux->proximo != NULL){
+		aux = aux->proximo;
+	}
+	
+	condicao :
+		if (inicio != aux && inicio->anterior != aux){
+			guardarNumero = inicio->valor;
+			inicio->valor = aux->valor;
+			aux->valor = guardarNumero;
+			inicio = inicio->proximo;
+			aux = aux->anterior;
+			goto condicao;
+		}
+
+	/*
+	while(inicio != aux && inicio->anterior != aux){
+		guardarNumero = inicio->valor;
+		inicio->valor = aux->valor;
+		aux->valor = guardarNumero;
+		inicio = inicio->proximo;
+		aux = aux->anterior;
+	}
+	*/
+	return no;
+}
+
 #endif
