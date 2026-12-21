@@ -37,6 +37,9 @@ noAVL *rotacaoEsquerda(noAVL *no){
 
 	y->esquerda = no;
 	no->direita = z;
+	
+	atualizarAltura(x);
+	atualizarAltura(y);
 
 	return y;
 }
