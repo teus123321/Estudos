@@ -31,5 +31,14 @@ void atualizaAltura(noAVL *no){
 	no->altura = 1+(he > hd ? he : hd);
 }
 
+noAVL *rotacaoEsquerda(noAVL *no){
+	noAVL *y = no->direita;
+	noAVL *z = y->esquerda;
+
+	y->esquerda = no;
+	no->direita = z;
+
+	return y;
+}
 
 #endif
