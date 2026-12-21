@@ -15,7 +15,7 @@ int altura(noAVL *no){
 	if(no == NULL){
 		return -1;
 	}
-	return n->altura;
+	return no->altura;
 }
 
 int fatorBalanceamento(noAVL *no){
