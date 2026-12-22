@@ -57,4 +57,37 @@ noAVL *rotacaoDireita(noAVL *no){
 	return y;
 }
 
+noAVL *inserir(noAVL *no, int valor){
+	if(no == NULL){
+		noAVL *novo = (noAVL *) malloc(sizeof(noAVL));
+		novo->valor = valor;
+		novo->altura = 0;
+		novo->direita = NULL;
+		novo->esquerda = NULL;
+		return novo;
+	}
+	if(valor < no->valor){
+		no->esquerda = inserir(no->esquerda, valor);
+	}else if(valor > no->valor){
+		no->direita = inserir(no->direita, valor);
+	}else return no;
+	atualizaAltura(no);
+	int fb = fatorBalanceamento(no);
+	if(fb > 1 && valor > raiz->direita->valor){
+		return rotacaoEsquerda(no);
+	}
+	if(fb < -1 && valor < raiz->esquerda->valor){
+		return rotacaoDireita(no);
+	}
+	if(fb > 1 && valor < raiz->dado->valor){
+		raiz->direita = rotacaoDireita(no->direita);
+		return rotacaoEsquerda(no);
+	}
+	if(fb < -1 && valor > raiz->esquerda->valor){
+		raiz->esquerda = rotacaoEsquerda(no->esquerda);
+		return rotacaoDireita(no);
+	}
+	return no;
+}
+
 #endif
