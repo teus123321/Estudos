@@ -90,4 +90,26 @@ noAVL *inserir(noAVL *no, int valor){
 	return no;
 }
 
+noAVL *menor(noAVL *no){
+	if(no->esquerda != NULL){
+		no = no->esquerda;
+	}
+	returno no;
+}
+
+noAVl *removerNo(noAVL *no, int numero){
+	if(no == NULL){
+		return NULL;
+	}
+	if(numero < no->valor){
+		no->esquerdo = removerNo(no->esquerdo, numero);
+	}else if(numero > no->valor){
+		no->direito = removerNo(no->direito, numero);
+	}else{
+		
+	}
+}
+
+
+
 #endif
